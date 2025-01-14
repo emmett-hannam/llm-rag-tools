@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Local KB (Step 4)</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Local Knowledge Base</h1>
+      <p class="subtitle">Step 4 — Ingestion + Local Vector Store (No LLM)</p>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <button id="ingestBtn" class="btn">Ingest sample docs</button>
+        <div id="ingestStatus" class="muted"></div>
+      </div>
+      <p class="muted small">
+        Ingests files under <code>data/docs/</code> into a persistent Chroma store at <code>data/chroma/</code>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Ask</h2>
+      <form id="askForm" class="form">
+        <input
+          id="queryInput"
+          type="text"
+          placeholder="Ask something like: 'What is NotesHub?' or 'Tell me about swim analytics'"
+          required
+        />
+        <button class="btn" type="submit">Send</button>
+      </form>
+
+      <div class="results">
+        <h3>Answer</h3>
+        <pre id="answerOut" class="code"></pre>
+
+        <h3>Sources</h3>
+        <div id="sourcesOut" class="sources"></div>
+
+        <h3>Full JSON</h3>
+        <pre id="jsonOut" class="code"></pre>
+      </div>
+    </section>
+
+    <footer class="footer muted small">
+      Endpoints: <code>/health</code>, <code>/api/ping</code>, <code>/api/ingest</code>, <code>/api/retrieve</code>, <code>/api/ask</code>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

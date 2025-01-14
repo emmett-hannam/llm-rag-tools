@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.noteshub.dev/schemas/contract.json",
+  "title": "Shared API Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "AskRequest": {
+      "title": "AskRequest",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "User query string."
+        }
+      },
+      "required": ["query"]
+    },
+    "AskResponse": {
+      "title": "AskResponse",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "type": "string",
+          "description": "Deterministic placeholder for now; later will be model output."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Reserved for future citations/sources.",
+          "items": {
+            "$ref": "#/$defs/Source"
+          }
+        },
+        "meta": {
+          "$ref": "#/$defs/Meta"
+        }
+      },
+      "required": ["answer", "sources", "meta"]
+    }
+  },
+  "required": ["AskRequest", "AskResponse"],
+  "$defs": {
+    "Meta": {
+      "title": "Meta",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "description": "Unique request identifier (UUID)."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "ISO 8601 timestamp."
+        }
+      },
+      "required": ["request_id", "timestamp"]
+    },
+    "Source": {
+      "title": "Source",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable source id (reserved)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-friendly source title (reserved)."
+        },
+        "url": {
+          "type": "string",
+          "description": "Source URL (reserved)."
+        },
+        "snippet": {
+          "type": "string",
+          "description": "Short excerpt/snippet (reserved)."
+        }
+      },
+      "required": ["id", "title"]
+    }
+  }
+}
