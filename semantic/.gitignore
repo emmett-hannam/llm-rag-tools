@@ -1,0 +1,30 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# --- Virtual environments ---
+.venv311/
+.venv/
+venv/
+
+# --- macOS ---
+.DS_Store
+
+# --- Editors/IDE ---
+.vscode/
+.idea/
+
+# --- Local data (keep dirs, ignore contents) ---
+data/docs/*
+!data/docs/.gitkeep
+
+data/chroma/*
+!data/chroma/.gitkeep
