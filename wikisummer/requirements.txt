@@ -1,0 +1,30 @@
+# =========================
+# Core HTTP + parsing
+# =========================
+requests>=2.31.0
+beautifulsoup4>=4.12.2
+lxml>=4.9.3
+
+# =========================
+# Web backend (API)
+# =========================
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+httpx==0.27.2
+PyYAML==6.0.2
+
+# =========================
+# Testing / dev
+# =========================
+pytest==8.3.3
+
+# =========================
+# Optional ML / RAG stack
+# (ONLY enable when needed)
+# =========================
+chromadb==0.5.11
+sentence-transformers==3.1.1
+
+# Needed by torch / sentence-transformers on macOS + Py3.11
+numpy>=1.26,<2.1
