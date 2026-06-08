@@ -1,0 +1,16 @@
+# Python
+.venv/
+.venv311/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local RAG data (vector stores + ingested docs)
+data/
+**/data/
+
+# Node
+node_modules/
+
+# macOS
+.DS_Store
